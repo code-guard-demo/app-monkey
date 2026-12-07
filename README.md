@@ -12,9 +12,9 @@ npm test       # runs `node --test`
 ```
 
 Current utilities in `sum.js`:
-- `average(arr)` — arithmetic mean helper
-- `getName(user)` — safe nested name lookup
-- `clamp(val, min, max)` — range clamping with `RangeError` guard (added and auto-merged by AI review in `PR #21`)
+- `average(arr)`: arithmetic mean helper
+- `getName(user)`: safe nested name lookup
+- `clamp(val, min, max)`: range clamping with `RangeError` guard (added and auto-merged by AI review in `PR #21`)
 
 ## Workflows & Secrets
 
@@ -40,13 +40,13 @@ flowchart TD
     EV --> OUT5["Precision / Recall / F1 / Cost Summary"]
 ```
 
-- **`.github/workflows/ai-review.yml`** — Calls `code-guard-demo/app-central/.github/workflows/reusable-review.yml@v1.4` on `pull_request`, `issue_comment`, and `pull_request_review_comment`. Runs `npm run lint && npm test` in Stage-1 CI, routes findings cleanly, silently squash-merges clean PRs when confidence `> 80%`, preserves prior `BLOCK`/inline history with a follow-up resolution comment when fixed (via push or `@ai-review review`), and escalates uncertain PRs to `@org/reviewer-oncall` / `@org/db-admins`.
-- **`.github/workflows/eval.yml`** — Manual `workflow_dispatch` workflow checking out `app-central` to run unit tests (`27/27`) and the 10-case live Claude vs Gemini eval suite (`eval/run-eval.js`).
+- **`.github/workflows/ai-review.yml`**: Calls `code-guard-demo/app-central/.github/workflows/reusable-review.yml@v1.4` on `pull_request`, `issue_comment`, and `pull_request_review_comment`. Runs `npm run lint && npm test` in Stage-1 CI, routes findings cleanly, silently squash-merges clean PRs when confidence `> 80%`, preserves prior `BLOCK`/inline history with a follow-up resolution comment when fixed (via push or `@ai-review review`), and escalates uncertain PRs to `@org/reviewer-oncall` / `@org/db-admins`.
+- **`.github/workflows/eval.yml`**: Manual `workflow_dispatch` workflow checking out `app-central` to run unit tests (`27/27`) and the 10-case live Claude vs Gemini eval suite (`eval/run-eval.js`).
 
 Required repository secrets:
-- `ANTHROPIC_API_KEY` — Anthropic API key for Claude reviews & eval
-- `GEMINI_API_KEY` — Google Gemini API key for Gemini reviews & eval
-- `SKILLS_REPO_TOKEN` — Fine-grained PAT with `Contents: Read` on `code-guard-demo/app-central`
+- `ANTHROPIC_API_KEY`: Anthropic API key for Claude reviews & eval
+- `GEMINI_API_KEY`: Google Gemini API key for Gemini reviews & eval
+- `SKILLS_REPO_TOKEN`: Fine-grained PAT with `Contents: Read` on `code-guard-demo/app-central`
 
 ## Verified Capabilities (`PR #1`–`PR #27`)
 
